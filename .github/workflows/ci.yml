@@ -33,7 +33,7 @@ jobs:
           tflint --config "$PWD/.tflint.hcl"
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: checkov (must be 0 failures)
@@ -46,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: checkov on the deliberately insecure code
