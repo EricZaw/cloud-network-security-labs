@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lab01-hardened:
+    name: "Lab 1: hardened code must pass"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: labs/01-security-baseline/after
+    steps:
+      - uses: actions/checkout@v6
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - name: terraform fmt
+        run: terraform fmt -check -recursive
+      - name: terraform init (no backend)
+        run: terraform init -backend=false
+      - name: terraform validate
+        run: terraform validate
+      - uses: terraform-linters/setup-tflint@v4
+      - name: tflint
+        run: |
+          tflint --init
+          tflint --config "$PWD/.tflint.hcl"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: checkov (must be 0 failures)
+        run: |
+          pip install checkov
+          checkov -d . --framework terraform --compact --quiet
+
+  lab01-original:
+    name: "Lab 1: original findings (report only)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: checkov on the deliberately insecure code
+        run: |
+          pip install checkov
+          checkov -d labs/01-security-baseline/before --framework terraform --compact --quiet --soft-fail

@@ -1,0 +1,338 @@
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.4.14 
+
+terraform scan results:
+
+Passed checks: 108, Failed checks: 0, Skipped checks: 0
+
+Check: CKV_AZURE_135: "Ensure Application Gateway WAF prevents message lookup in Log4j2. See CVE-2021-44228 aka log4jshell"
+	PASSED for resource: azurerm_web_application_firewall_policy.this
+	File: /appgw.tf:14-34
+Check: CKV_AZURE_122: "Ensure that Application Gateway uses WAF in "Detection" or "Prevention" modes"
+	PASSED for resource: azurerm_web_application_firewall_policy.this
+	File: /appgw.tf:14-34
+Check: CKV_AZURE_218: "Ensure Application Gateway defines secure protocols for in transit communication"
+	PASSED for resource: azurerm_application_gateway.this
+	File: /appgw.tf:49-128
+Check: CKV_AZURE_217: "Ensure Azure Application gateways listener that allow connection requests over HTTP"
+	PASSED for resource: azurerm_application_gateway.this
+	File: /appgw.tf:49-128
+Check: CKV_AZURE_109: "Ensure that key vault allows firewall rules settings"
+	PASSED for resource: azurerm_key_vault.this
+	File: /keyvault.tf:5-20
+Check: CKV_AZURE_189: "Ensure that Azure Key Vault disables public network access"
+	PASSED for resource: azurerm_key_vault.this
+	File: /keyvault.tf:5-20
+Check: CKV_AZURE_110: "Ensure that key vault enables purge protection"
+	PASSED for resource: azurerm_key_vault.this
+	File: /keyvault.tf:5-20
+Check: CKV_AZURE_111: "Ensure that key vault enables soft delete"
+	PASSED for resource: azurerm_key_vault.this
+	File: /keyvault.tf:5-20
+Check: CKV_AZURE_42: "Ensure the key vault is recoverable"
+	PASSED for resource: azurerm_key_vault.this
+	File: /keyvault.tf:5-20
+Check: CKV_AZURE_112: "Ensure that key vault key is backed by HSM"
+	PASSED for resource: azurerm_key_vault_key.cmk
+	File: /keyvault.tf:69-88
+Check: CKV_AZURE_40: "Ensure that the expiration date is set on all keys"
+	PASSED for resource: azurerm_key_vault_key.cmk
+	File: /keyvault.tf:69-88
+Check: CKV_AZURE_41: "Ensure that the expiration date is set on all secrets"
+	PASSED for resource: azurerm_key_vault_secret.app
+	File: /keyvault.tf:96-105
+Check: CKV_AZURE_114: "Ensure that key vault secrets have "content_type" set"
+	PASSED for resource: azurerm_key_vault_secret.app
+	File: /keyvault.tf:96-105
+Check: CKV_AZURE_183: "Ensure that VNET uses local DNS addresses"
+	PASSED for resource: azurerm_virtual_network.this
+	File: /network.tf:3-9
+Check: CKV_AZURE_182: "Ensure that VNET has at least 2 connected DNS Endpoints"
+	PASSED for resource: azurerm_virtual_network.this
+	File: /network.tf:3-9
+Check: CKV_AZURE_262: "Ensure that PostgreSQL (TCP port 5432) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_160: "Ensure that HTTP (port 80) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_264: "Ensure that SQL Server (TCP port 1433) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_266: "Ensure that Telnet (TCP port 23) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_256: "Ensure that MSQL (TCP port 4333) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_259: "Ensure that NetBIOS Datagram Service (UDP port 138) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_9: "Ensure that RDP access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_252: "Ensure that CIFS (UDP port 445) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_261: "Ensure that DNS (UDP port 53) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_10: "Ensure that SSH access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_265: "Ensure that SQL Server Browser (UDP port 1434) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_258: "Ensure that NetBIOS Name Service (UDP port 137) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_270: "Ensure that SMB (TCP port 445) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_263: "Ensure that SMTP (TCP port 25) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_254: "Ensure that FTP-Data (TCP port 20) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_255: "Ensure that ICMP access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_267: "Ensure that VNC Listener (TCP port 5500) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_253: "Ensure that FTP (TCP port 21) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_260: "Ensure that DNS (TCP port 53) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_269: "Ensure that Windows RPC (TCP port 135) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_268: "Ensure that VNC Server (TCP port 5900) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_77: "Ensure that UDP Services are restricted from the Internet "
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_257: "Ensure that MySQL (TCP port 3306) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.workload
+	File: /network.tf:35-76
+Check: CKV_AZURE_262: "Ensure that PostgreSQL (TCP port 5432) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_160: "Ensure that HTTP (port 80) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_264: "Ensure that SQL Server (TCP port 1433) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_266: "Ensure that Telnet (TCP port 23) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_256: "Ensure that MSQL (TCP port 4333) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_259: "Ensure that NetBIOS Datagram Service (UDP port 138) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_9: "Ensure that RDP access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_252: "Ensure that CIFS (UDP port 445) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_261: "Ensure that DNS (UDP port 53) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_10: "Ensure that SSH access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_265: "Ensure that SQL Server Browser (UDP port 1434) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_258: "Ensure that NetBIOS Name Service (UDP port 137) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_270: "Ensure that SMB (TCP port 445) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_263: "Ensure that SMTP (TCP port 25) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_254: "Ensure that FTP-Data (TCP port 20) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_255: "Ensure that ICMP access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_267: "Ensure that VNC Listener (TCP port 5500) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_253: "Ensure that FTP (TCP port 21) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_260: "Ensure that DNS (TCP port 53) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_269: "Ensure that Windows RPC (TCP port 135) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_268: "Ensure that VNC Server (TCP port 5900) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_77: "Ensure that UDP Services are restricted from the Internet "
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_257: "Ensure that MySQL (TCP port 3306) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.private_endpoints
+	File: /network.tf:78-107
+Check: CKV_AZURE_262: "Ensure that PostgreSQL (TCP port 5432) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_160: "Ensure that HTTP (port 80) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_264: "Ensure that SQL Server (TCP port 1433) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_266: "Ensure that Telnet (TCP port 23) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_256: "Ensure that MSQL (TCP port 4333) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_259: "Ensure that NetBIOS Datagram Service (UDP port 138) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_9: "Ensure that RDP access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_252: "Ensure that CIFS (UDP port 445) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_261: "Ensure that DNS (UDP port 53) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_10: "Ensure that SSH access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_265: "Ensure that SQL Server Browser (UDP port 1434) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_258: "Ensure that NetBIOS Name Service (UDP port 137) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_270: "Ensure that SMB (TCP port 445) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_263: "Ensure that SMTP (TCP port 25) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_254: "Ensure that FTP-Data (TCP port 20) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_255: "Ensure that ICMP access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_267: "Ensure that VNC Listener (TCP port 5500) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_253: "Ensure that FTP (TCP port 21) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_260: "Ensure that DNS (TCP port 53) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_269: "Ensure that Windows RPC (TCP port 135) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_268: "Ensure that VNC Server (TCP port 5900) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_77: "Ensure that UDP Services are restricted from the Internet "
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_257: "Ensure that MySQL (TCP port 3306) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.appgw
+	File: /network.tf:110-151
+Check: CKV_AZURE_12: "Ensure that Network Security Group Flow Log retention period is 'greater than 90 days'"
+	PASSED for resource: azurerm_network_watcher_flow_log.vnet
+	File: /network.tf:178-200
+Check: CKV_AZURE_59: "Ensure that Storage accounts disallow public access"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV_AZURE_35: "Ensure default network access rule for Storage Accounts is set to deny"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV_AZURE_206: "Ensure that Storage Accounts use replication"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV_AZURE_3: "Ensure that 'enable_https_traffic_only' is enabled"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV_AZURE_190: "Ensure that Storage blobs restrict public access"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV_AZURE_244: "Avoid the use of local users for Azure Storage unless necessary"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV_AZURE_36: "Ensure 'Trusted Microsoft Services' is enabled for Storage Account access"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV_AZURE_33: "Ensure Storage logging is enabled for Queue service for read, write and delete requests"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV_AZURE_44: "Ensure Storage Account is using the latest version of TLS encryption"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV_AZURE_251: "Ensure Azure Virtual Machine disks are configured without public network access"
+	PASSED for resource: azurerm_managed_disk.data
+	File: /storage.tf:94-107
+Check: CKV_AZURE_93: "Ensure that managed disks use a specific set of disk encryption sets for the customer-managed key encryption"
+	PASSED for resource: azurerm_managed_disk.data
+	File: /storage.tf:94-107
+Check: CKV_AZURE_2: "Ensure Azure managed disk has encryption enabled"
+	PASSED for resource: azurerm_managed_disk.data
+	File: /storage.tf:94-107
+Check: CKV2_AZURE_47: "Ensure storage account is configured without blob anonymous access"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV2_AZURE_38: "Ensure soft-delete is enabled on Azure storage account"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV2_AZURE_40: "Ensure storage account is not configured with Shared Key authorization"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV2_AZURE_33: "Ensure storage account is configured with private endpoint"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV2_AZURE_41: "Ensure storage account is configured with SAS expiration policy"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV2_AZURE_32: "Ensure private endpoint is configured to key vault"
+	PASSED for resource: azurerm_key_vault.this
+	File: /keyvault.tf:5-20
+Check: CKV2_AZURE_1: "Ensure storage for critical data are encrypted with Customer Managed Key"
+	PASSED for resource: azurerm_storage_account.this
+	File: /storage.tf:5-63
+Check: CKV_AZURE_120: "Ensure that Application Gateway enables WAF"
+	PASSED for resource: azurerm_application_gateway.this
+	File: /appgw.tf:49-128
+Check: CKV2_AZURE_31: "Ensure VNET subnet is configured with a Network Security Group (NSG)"
+	PASSED for resource: azurerm_subnet.workload
+	File: /network.tf:11-17
+Check: CKV2_AZURE_31: "Ensure VNET subnet is configured with a Network Security Group (NSG)"
+	PASSED for resource: azurerm_subnet.private_endpoints
+	File: /network.tf:19-25
+Check: CKV2_AZURE_31: "Ensure VNET subnet is configured with a Network Security Group (NSG)"
+	PASSED for resource: azurerm_subnet.appgw
+	File: /network.tf:27-32
+
