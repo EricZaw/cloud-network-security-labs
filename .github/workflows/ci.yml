@@ -16,7 +16,7 @@ jobs:
       run:
         working-directory: labs/01-security-baseline/after
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.9.8
@@ -45,7 +45,7 @@ jobs:
     name: "Lab 1: original findings (report only)"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
